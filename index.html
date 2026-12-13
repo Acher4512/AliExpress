@@ -133,10 +133,10 @@ li:last-child button{border-bottom:0}
   </div>
   <section class="hist" aria-label="历史记录">
     <ul id="list"></ul>
-    <div class="hf"><span class="sm" id="hnote">以往记录 · 点一条可接着算 · v4</span><button class="pill" id="clr" type="button">清空</button></div>
+    <div class="hf"><span class="sm" id="hnote">以往记录 · 点一条可接着算 · v5</span><button class="pill" id="clr" type="button">清空</button></div>
   </section>
 </main>
-<label id="hap" aria-hidden="true" style="position:fixed;left:-200px;top:0;opacity:0"><input type="checkbox" switch tabindex="-1"></label>
+<label id="hap" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0.01;pointer-events:none"><input type="checkbox" switch tabindex="-1"></label>
 <script>
 {
   const sa=window.navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
@@ -263,8 +263,10 @@ $('rrs').addEventListener('click',()=>{delete ov[key()];store('fx-ov',ov);closeE
 $('rin').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')$('rok').click()});
 document.querySelectorAll('.t').forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.m)));
 $('hbtn').addEventListener('click',()=>showH(!$('app').classList.contains('showh')));
-$('pad').addEventListener('pointerdown',ev=>{const b=ev.target.closest('[data-k]');if(!b)return;b.classList.add('hit');try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}try{$('hap').click()}catch(e){};clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('hit'),160)});
-$('pad').addEventListener('click',ev=>{const b=ev.target.closest('[data-k]');if(b)press(b.dataset.k)});
+$('pad').addEventListener('pointerdown',ev=>{const b=ev.target.closest('[data-k]');if(!b)return;b.classList.add('hit');try{navigator.vibrate&&navigator.vibrate(8)}catch(e){};clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('hit'),160)});
+const hap=()=>{try{const l=$('hap');l.click()}catch(e){}};
+$('pad').addEventListener('click',ev=>{const b=ev.target.closest('[data-k]');if(!b)return;hap();press(b.dataset.k)});
+document.querySelectorAll('.t,#hbtn,#copy,#swap').forEach(x=>x.addEventListener('click',hap));
 $('list').addEventListener('click',ev=>{const b=ev.target.closest('[data-i]');if(!b)return;const h=hist[+b.dataset.i];if(!h)return;useRec(h);done=true;showH(false);draw(h.e+' =')});
 $('tape').addEventListener('click',ev=>{const b=ev.target.closest('[data-t]');if(!b)return;const h=tape[+b.dataset.t];if(!h)return;useRec(h);done=true;draw(h.e+' =')});
 $('clr').addEventListener('click',()=>{hist=[];saveH()});
