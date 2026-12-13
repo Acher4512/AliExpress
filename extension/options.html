@@ -13,15 +13,16 @@
   <section class="card">
     <h3>工作模式</h3>
     <label class="radio"><input type="radio" name="mode" value="onestep">
-      <span><b>一步：豆包看图直接写标题</b>（推荐，只需要豆包 Key，最快）</span></label>
+      <span><b>一步：看图直接写标题</b>（推荐，最快；用豆包或 DeepSeek 看图模型都可以，只需要一个 Key）</span></label>
     <label class="radio"><input type="radio" name="mode" value="twostep">
-      <span><b>两步：豆包看图识别 → DeepSeek 写标题</b>（DeepSeek 不能看图，由豆包先识别，再交给 DeepSeek 组合标题）</span></label>
+      <span><b>两步：先看图识别 → 再写标题</b>（例如豆包看图识别，再交给 DeepSeek 组合标题；写标题的模型可以不支持看图）</span></label>
     <label class="radio"><input type="radio" name="mode" value="textonly">
       <span><b>仅文字：不看图</b>（只根据网页文字和关键词写标题，可只用 DeepSeek）</span></label>
     <div class="grid2" style="margin-top:8px">
       <label>看图用的服务
         <select id="visionProvider">
           <option value="doubao">豆包</option>
+          <option value="deepseek">DeepSeek（需填看图模型，如 deepseek-flash）</option>
           <option value="custom">自定义</option>
         </select>
       </label>
@@ -45,7 +46,7 @@
   <section class="card" data-provider="deepseek">
     <h3>DeepSeek</h3>
     <div class="muted small" style="margin-bottom:8px">
-      在 platform.deepseek.com 创建 API Key；模型一般填 deepseek-chat。注意：DeepSeek 只能处理文字，不能看图。
+      在 platform.deepseek.com 创建 API Key；模型名以 DeepSeek 官方文档为准：<b>只写标题</b>可用 deepseek-chat；<b>要看图</b>需填支持图片输入的模型（如 deepseek-flash，V4-Pro 不支持看图），填好后点「测试看图」确认。
     </div>
   </section>
 

@@ -12,7 +12,6 @@ async function init() {
   for (const sec of document.querySelectorAll('[data-provider]')) {
     sec.appendChild($('providerTpl').content.cloneNode(true));
     const id = sec.dataset.provider;
-    if (id === 'deepseek') sec.querySelector('[data-act=testVision]').remove();
     sec.querySelector('[data-act=show]').onclick = (e) => {
       const inp = sec.querySelector('[data-k=apiKey]');
       inp.type = inp.type === 'password' ? 'text' : 'password';
