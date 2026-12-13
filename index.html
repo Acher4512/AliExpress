@@ -32,7 +32,7 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer}
 </head>
 <body>
 <style>
-.app{max-width:440px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) calc(16px + env(safe-area-inset-right)) calc(clamp(18px,3.5dvh,36px) + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+.app{max-width:440px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) calc(16px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom) * .45) calc(16px + env(safe-area-inset-left))}
 @media (display-mode:standalone){.top{padding-top:6px}}
 .top{flex:none;display:flex;justify-content:space-between;align-items:center;padding:12px 4px 4px}
 .tabs{display:flex;background:var(--key2);border-radius:999px;padding:3px}
@@ -63,7 +63,7 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer}
 .edit{display:none;gap:10px;align-items:center;margin-top:8px}.edit.on{display:flex}
 .edit input{flex:1;border:0;background:var(--key2);border-radius:12px;min-height:40px;padding:0 12px;font-size:16px;outline:none}
 .pad{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.k{border:0;border-radius:22px;background:var(--key);color:var(--ink);box-shadow:var(--sh);touch-action:manipulation;user-select:none;-webkit-user-select:none;height:clamp(54px,8.6dvh,72px);font-size:30px;font-weight:300;transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .18s}
+.k{border:0;border-radius:22px;background:var(--key);color:var(--ink);box-shadow:var(--sh);touch-action:manipulation;user-select:none;-webkit-user-select:none;height:clamp(56px,9.6dvh,84px);font-size:30px;font-weight:300;transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .18s}
 .k.f{background:var(--key2);font-size:20px;font-weight:400}
 .k.o{background:var(--key2);font-size:34px;font-weight:300}
 .k.eq{background:var(--ink);color:var(--bg);font-size:34px;font-weight:300}
@@ -71,7 +71,7 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer}
 .k:active,.k.hit{transform:scale(.92);background:var(--keyP);transition:none}
 .k.f:active,.k.f.hit,.k.o:active,.k.o.hit{background:var(--key2P)}
 .k.eq:active,.k.eq.hit{background:var(--ink);opacity:.7}
-.hist{display:none;flex:none;height:calc(clamp(54px,8.6dvh,72px)*5 + 40px);background:var(--card);border-radius:22px;padding:4px 18px 10px;overflow-y:auto;flex-direction:column}
+.hist{display:none;flex:none;height:calc(clamp(56px,9.6dvh,84px)*5 + 40px);background:var(--card);border-radius:22px;padding:4px 18px 10px;overflow-y:auto;flex-direction:column}
 .showh .hist{display:flex}.showh .pad{display:none}
 ul{list-style:none;margin:0;padding:0;flex:1}
 li button{width:100%;text-align:right;border:0;background:none;padding:12px 0;border-bottom:1px solid var(--line);display:block;min-height:48px;font-size:19px;font-weight:300;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
