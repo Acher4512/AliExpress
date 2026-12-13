@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="计算器">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAKFUlEQVR4AeydC2xUZRbH770znXbaOi0Uuw24vBaLXUp4rLIbsgu4gV3NSgxxl2x8ZVOCYVdtDEEX1oSULLs0BiG7oWxiAqvFR0SNGKNS0UTE+ApCoCCCoAIS20K1TKmd93hGjZjmzsy9M98357vfOZMzw517v+985/z/v9x5MVMrzRdWIIsClsEXViCLAgxHFmF4t2EwHExBVgUYjqzS8AGGgxnIqgDDkVUaPsBwFMAAlSkMBxWnC+iT4ShANCpTGA4qThfQJ8NRgGhUpjAcVJwuoE+GowDRqExhOKg4XUCfQuEoYH2eorACDIfC5mCXxnBgO6Dw+gyHwuZgl8ZwYDug8PoMh8LmYJfGcGA7oPD6DAe2OQqvz3AobA52aQwHtgMKr89wKGwOdmkMB7YDCq/PcChsDnZpDAe2Awqvz3AobA52aerCga0Mr8/flWUGsivAZ47s2pA/wnCQRyC7AAxHdm3IH2E4yCOQXQCGI7s25I8wHFohILYZhkOsnlplYzgydh48nerqTj75TgICNuBuZi/5K2k4DpxOPfhMbGH78L2d0X/uim19LQ4BG3AXdsIhGECZEKJwnOlPr9kZa+2M7v0oGYnbAAA74RAM+MfO2OkLaZsRBHZRhOPwmeRf/x/ZdzzpxN83jyf/9mgEpjgZrNkYcnDsPpxo3RG7OOzCRxgMU/YecwSTi7zKD6UFx8ne1EMvxRMp17bAlHW7Yh/3uJ/peimFJhCBI6N4Xzh9/1PRWCKzXcAVJv796dhXQ4SefxCCY8ue+PnBAqi4PAXwgpczl+/rvkUFjrP9KSFPGl7tTp4PUzl5UIHjjY9SSRGeQpLd3VSemVKB471TwhwVmErxxyUqcAh8oSEwFcOBr8BgxBiKCisDUsErF2HpFE5E4szx5SURTzd+5GK/6IQ/yq3OJo3/fR4X9nzje+fg5PH9ltb/kDhzaO2gxOYYDoniej01w+F1ByXWz3BIFNfrqRkOrzsosX6GQ6K4Xk/NcLh3kMwMhoOM1e4bZTjca0ZmBsNBxmr3jTIc7jUjM4MEHGf6BX/wJjyhmryRgENN6dWviuFQ3yO0CkXCgdYELyxHAYZDjq5aZGU4tLBRThMMhxxdtcjKcGhho5wmGA45umqRleHQwkY5TTAccnR1nFXlgYrCEUnFzkT6Phj8+N3wsbyxs+/NnX17c8T74eNiPUgcPhx95ZUcEdu9O3HoUN5IHj2a+uILIyruG1dC+1QLjs8iPf85+/ziQ2unvbv8+gP3L+1ef9uR9ryx+uS2NSe354hHe18UKpphPffU8KZNOeLrjRsvrVqVNwbvuy98550DN900uGJFZMeO1LlzYussMpsqcPTHB9d+0vm7A2v+e3bXh0Oni+xqxPRU2dCIPUXeDcXDRWYYMT156lSkszPc0jK8ZUt6YGDEUay7SsCxP3zi9wdXP9HzetKQ87tKPrsfDCxC8rJ0ob8PlHvRVCr6wgvhZcsSJ07kHliao/hwdPXvv/1o+1eJS6VpWP1V0uHwpZUrY2+9hV4qMhwHBk+2ntgaT4v+Miu6rkUWEI1+vX594siRItMUOR0Tjs+Ge+46tjnBZNh6mEwOtbWl+vpsD5ZmJyYcbZ/uyP5oUpr2lV4lffHicEcHYolocMC7F/sGkE+biLo7XDr+9tvwZonDwcKHocHxXC/+Ey7haspIGOvqkpHWSU4cONLp9L6Bbif18Zj4wYMgF4oOOHCci/Wfj19Eadhzi6YvXEj39qKUjQPH59HzKN16dNEULTgiFzzqE0rZqZ4elHVxzhzRlOD3s1G0K92isZiztQSPwoHjykCN4D60TmeOHo3SHxIcZQyHC7stUnBcXTmuyqpwIQ/locGgNWECigA4Z45qX3DB6BkGXxwoUDZnjllZ6WCg+CE4cEAftzZcD7cceRUoX7Ik7xhJA9Dg+FWo6Te1zZK60iZt2dy5/mnTsNpBgwMa/vfPWkb7r4ANDlsFzJqa4N132x4qzU5MOMaW13VMvddv+qS36sUFAoGqtjarvh6xdkw4oO05NVPXTrodNjhGKFD5wAP+ZuSHXWQ4QJHbGn77dPODo/zVsM0BCpihUHVHR2D+fNjGDXw4oP9rQ41dszb8qX6eaZhwV3j40sJTykloWeWLF4e2bfM3NspZwF1WJeCAkuvKQu1Tlu2Z3d42+Y5b6n89tfIq2Ckq6gzRn00ERH6Fwpo0KbBoUfCee0LbtwdbW83aWlGNF5lHFTi+a2NSRcMdDQsfmrL85Zn/OjX3sV0z1j3RvDpvAFUbprTkiPUTJ26e3iIwJi+fHly5MkdUrlpVvXFj3riio6N2z57QI4/AM4zym2+2xo37TgdFbtWCY4Qo06smwtsheWNp/byl9fNzxIK6ybNq9wuMmlmN5TfemCMCN9zgnzEjb/jUePgYIfsPd5WG44cqeQNBAYPGHwBEUVaDRfnMoYGJslpgOGQpq0FehkMDE2W1wHDIUlaDvAyHBibKaoHhkKWsBnkZDtcm0plABA5oEz58ExiQUH9ISDRpBCcYmc97TWG3mYSG9hcacGhvo5wGGQ45umqRleHQwkY5TTAccnTVIivDoYWNcpoQCIecAjkrngIMB572yq/McChvEV6BDAee9sqvzHAobxFegQwHnvbKr8xwKG8RXoE04KgQ/WUhYQnxnHewMg04/CHDDDhQw9kQSAUJnY319CgacBiGWd1kCLoITCWoIllpyMBx5SJREpriUokqSVIeMnD8ZIlhlQsQ0QqYDbcIyOOFFGTgKK+3xv65eEesq/5iBsYUn8cTGajAAWaYP73LKPL36XzV5vgVkIpIUIIDTh5Nm4yCf5/O9Fk/32wWiZensFIVDjkiWnULrKaHC+EDyGh6GKbLqUvRrLTgABOs+j/4Zj5ulI2CbadRNgqmwESn43UZRw4OMM6sudY/+1lzjKMXt+aYhf5fPAtTYCK1oAhHxuPgeF/zVjgfmA1/NKrsfrqv6mp4yeqb+biv+X9GxfjMFHpXqnB867RZ+0vfNRv8173kn9ftm/2M1bgOAjbgrv+6l33XtMOAbwcSvSENx2XPrQozNNMaeysEbBgW/y2YjDYMR0YFvtoqwHDYyuLNnaKrZjhEK6pRPoZDIzNFt8JwiFZUo3wMh0Zmim6F4RCtqEb5GA6NzBTdCsMhWlGN8pGAQyO/StoKw1FSub21GMPhLb9KWi3DUVK5vbUYw+Etv0paLcNRUrm9tRjD4S2/Slotw1FSuT20GJTKcIAIHPYKMBz2uvBeUIDhABE47BVgOOx14b2gAMMBInDYK8Bw2OvCe0EBhgNE4LBXgOGw1yX7XkJHGA5CZrttleFwqxih8QwHIbPdtspwuFWM0HiGg5DZbltlONwqRmg8w0HIbLetioPD7co8XnkFGA7lLcIrkOHA0175lRkO5S3CK5DhwNNe+ZUZDuUtwivwGwAAAP//1ATX2AAAAAZJREFUAwDYM0+Y+prpbQAAAABJRU5ErkJggg==">
+<title>计算器</title>
+<meta name="claude:search" content="A refined calculator with a currency converter, in the style of a premium phone app: soft rounded keys on a pale grey or pure black surface that follows the system appearance, thin oversized numerals and a pill-shaped mode switch. Calculations and conversions keep separate one-line histories. Works offline with no external requests.">
+<style>
+/* VOICE: calm, expensive, quiet — a well-made phone app.
+   IDEA: a sheet of frosted porcelain with soft rounded keys; by night, black glass.
+   PICTURE: the readout in thin numerals above a keypad of soft squircle keys.
+   COLOUR and TYPE: porcelain #f2f2f4 / keys #fff by day, #000 / #1c1c1e by night; ink is the only accent. System SF / PingFang.
+   LAYOUT: one column filling the screen; pill switch on top, readout grows, keypad floats above the bottom edge. */
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f4,#000);--ink:light-dark(#0b0b0c,#f5f5f7);--mut:light-dark(#8e8e93,#8e8e93);--mut2:light-dark(#b9b9be,#5a5a5f);--key:light-dark(#ffffff,#1c1c1e);--key2:light-dark(#e5e5ea,#2c2c2e);--line:light-dark(#e3e3e8,#1f1f22);--sh:light-dark(0 1px 0 rgba(0,0,0,.04),0 0 0 transparent);--card:light-dark(#ffffff,#121214);--keyP:light-dark(#d4d4da,#48484c);--key2P:light-dark(#c7c7cd,#56565a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{max-width:440px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) calc(16px + env(safe-area-inset-right)) calc(clamp(18px,3.5dvh,36px) + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+@media (display-mode:standalone){.top{padding-top:6px}}
+.top{flex:none;display:flex;justify-content:space-between;align-items:center;padding:12px 4px 4px}
+.tabs{display:flex;background:var(--key2);border-radius:999px;padding:3px}
+.t{border:0;background:none;padding:0 18px;min-height:34px;border-radius:999px;font-size:14px;font-weight:500;color:var(--mut);letter-spacing:.02em;transition:background .2s,color .2s}
+.t[aria-selected=true]{background:var(--key);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pill{border:0;background:var(--key2);color:var(--ink);border-radius:999px;min-height:34px;padding:0 14px;font-size:13px;font-weight:500;letter-spacing:.04em}
+.scr{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:4px 8px 12px}
+.tape{flex:1 1 0;min-height:0;overflow-y:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 56px);mask-image:linear-gradient(to bottom,transparent,#000 56px);padding-top:28px;display:flex;flex-direction:column}
+.tape>:first-child{margin-top:auto}
+.tape::-webkit-scrollbar{display:none}
+.tape button{display:block;width:100%;flex:none;text-align:right;border:0;background:none;padding:3px 0;min-height:38px;font-size:19px;font-weight:300;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.tape .e,li .e{color:var(--mut)}.tape .r,li .r{color:var(--ink);font-weight:400}
+.cur-block{flex:none;padding-top:6px}
+.expr{font-size:18px;font-weight:300;color:var(--mut);text-align:right;white-space:nowrap;overflow:hidden;min-height:24px}
+.res{font-size:56px;font-weight:200;line-height:1.1;text-align:right;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.res.prev{color:var(--mut)}.res.err{font-size:22px;font-weight:300;letter-spacing:0}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px;margin-top:4px}
+.link{border:0;background:none;padding:0;min-height:40px;font-size:12px;color:var(--mut);letter-spacing:.02em;text-align:left}
+.fx{display:none}#fexpr:empty{min-height:0}.isfx .fx{display:block}.isfx .cm{display:none}
+.card{background:var(--card);border-radius:22px;padding:4px 16px;position:relative;box-shadow:var(--sh)}
+.cur{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;min-height:64px}
+.cur+.cur{border-top:1px solid var(--line)}
+.cur select{appearance:none;-webkit-appearance:none;border:0;background:var(--key2);border-radius:999px;font-size:14px;font-weight:500;letter-spacing:.03em;min-height:34px;padding:0 28px 0 12px;max-width:9.5em;white-space:nowrap;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238e8e93' stroke-width='1.4'/%3E%3C/svg%3E");background-size:10px 6px;background-position:right 11px center;background-repeat:no-repeat}
+.cur select option{color:#000;background:#fff}
+.cur .v{font-size:44px;font-weight:200;letter-spacing:-.03em;text-align:right;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums;line-height:1.15}
+.cur.a .v{font-size:24px;font-weight:300;color:var(--mut)}
+.swap{position:absolute;left:50%;top:68px;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:15px;z-index:1}
+.edit{display:none;gap:10px;align-items:center;margin-top:8px}.edit.on{display:flex}
+.edit input{flex:1;border:0;background:var(--key2);border-radius:12px;min-height:40px;padding:0 12px;font-size:16px;outline:none}
+.pad{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.k{border:0;border-radius:22px;background:var(--key);color:var(--ink);box-shadow:var(--sh);touch-action:manipulation;user-select:none;-webkit-user-select:none;height:clamp(54px,8.6dvh,72px);font-size:30px;font-weight:300;transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .18s}
+.k.f{background:var(--key2);font-size:20px;font-weight:400}
+.k.o{background:var(--key2);font-size:34px;font-weight:300}
+.k.eq{background:var(--ink);color:var(--bg);font-size:34px;font-weight:300}
+.k.z{grid-column:span 2}
+.k:active,.k.hit{transform:scale(.92);background:var(--keyP);transition:none}
+.k.f:active,.k.f.hit,.k.o:active,.k.o.hit{background:var(--key2P)}
+.k.eq:active,.k.eq.hit{background:var(--ink);opacity:.7}
+.hist{display:none;flex:none;height:calc(clamp(54px,8.6dvh,72px)*5 + 40px);background:var(--card);border-radius:22px;padding:4px 18px 10px;overflow-y:auto;flex-direction:column}
+.showh .hist{display:flex}.showh .pad{display:none}
+ul{list-style:none;margin:0;padding:0;flex:1}
+li button{width:100%;text-align:right;border:0;background:none;padding:12px 0;border-bottom:1px solid var(--line);display:block;min-height:48px;font-size:19px;font-weight:300;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+li:last-child button{border-bottom:0}
+.hf{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:6px;position:sticky;bottom:0;background:var(--card)}
+.sm{font-size:12px;color:var(--mut)}
+.empty{color:var(--mut);font-size:14px;padding:40px 0;text-align:center}
+</style>
+<main class="app" id="app">
+  <div class="top">
+    <div class="tabs" role="tablist">
+      <button class="t" role="tab" aria-selected="true" data-m="calc" type="button">计算</button>
+      <button class="t" role="tab" aria-selected="false" data-m="fx" type="button">汇率</button>
+    </div>
+    <button class="pill" id="hbtn" type="button">历史</button>
+  </div>
+  <section class="scr" aria-live="polite">
+    <div class="tape" id="tape" aria-label="本次记录"></div>
+    <div class="cur-block">
+      <div class="cm">
+        <div class="expr" id="expr"></div>
+        <div class="res" id="res">0</div>
+      </div>
+      <div class="fx">
+        <div class="expr" id="fexpr"></div>
+        <div class="card">
+          <div class="cur a"><select id="from" aria-label="原币种"></select><div class="v" id="fv">0</div></div>
+          <button class="swap" id="swap" type="button" aria-label="交换币种">⇅</button>
+          <div class="cur"><select id="to" aria-label="目标币种"></select><div class="v" id="tv">0</div></div>
+        </div>
+        <div class="edit" id="edit"><input id="rin" inputmode="decimal" aria-label="自定义汇率"><button class="pill" id="rok" type="button">OK</button><button class="pill" id="rrs" type="button">Reset</button></div>
+      </div>
+      <div class="meta">
+        <button class="link fx" id="rtxt" type="button" aria-label="修改汇率"></button><span class="cm"></span>
+        <button class="pill" id="copy" type="button">Copy</button>
+      </div>
+    </div>
+  </section>
+  <div class="pad" id="pad">
+    <button class="k f" data-k="AC" type="button">AC</button>
+    <button class="k f" data-k="BS" type="button" aria-label="退格">⌫</button>
+    <button class="k f" data-k="%" type="button">%</button>
+    <button class="k o" data-k="÷" type="button">÷</button>
+    <button class="k" data-k="7" type="button">7</button>
+    <button class="k" data-k="8" type="button">8</button>
+    <button class="k" data-k="9" type="button">9</button>
+    <button class="k o" data-k="×" type="button">×</button>
+    <button class="k" data-k="4" type="button">4</button>
+    <button class="k" data-k="5" type="button">5</button>
+    <button class="k" data-k="6" type="button">6</button>
+    <button class="k o" data-k="−" type="button">−</button>
+    <button class="k" data-k="1" type="button">1</button>
+    <button class="k" data-k="2" type="button">2</button>
+    <button class="k" data-k="3" type="button">3</button>
+    <button class="k o" data-k="+" type="button">+</button>
+    <button class="k z" data-k="0" type="button">0</button>
+    <button class="k" data-k="." type="button">.</button>
+    <button class="k eq" data-k="=" type="button">=</button>
+  </div>
+  <section class="hist" aria-label="历史记录">
+    <ul id="list"></ul>
+    <div class="hf"><span class="sm" id="hnote">以往记录 · 点一条可接着算</span><button class="pill" id="clr" type="button">清空</button></div>
+  </section>
+</main>
+<label id="hap" aria-hidden="true" style="position:fixed;left:-200px;top:0;opacity:0"><input type="checkbox" switch tabindex="-1"></label>
+<script>
+{
+const OPS='+−×÷';
+// 1 USD = x · reference mid-market rates, 11 Dec 2026
+const R={USD:1,SGD:1.298455,CNY:6.681096,EUR:0.928691,JPY:161.597662,GBP:0.775099,HKD:7.830817,MYR:4.168133,AUD:1.54115,KRW:1331.965983,THB:34.009437,TWD:33.086179,CAD:1.440981,CHF:0.864786,INR:92.727053};
+const N={SGD:'新加坡元',CNY:'人民币',USD:'美元',EUR:'欧元',JPY:'日元',GBP:'英镑',HKD:'港币',MYR:'马币',AUD:'澳元',KRW:'韩元',THB:'泰铢',TWD:'新台币',CAD:'加元',CHF:'瑞郎',INR:'卢比'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let saved={calc:'',fx:''},ex='',done=false,mode=load('calc-mode','calc'),from=load('fx-from','SGD'),to=load('fx-to','CNY'),ov=load('fx-ov',{});
+if(mode!=='fx')mode='calc';
+const arr=a=>Array.isArray(a)?a:[];
+const oldH=arr(load('calc-hist',[])),isFx=h=>h&&/ [A-Z]{3}$/.test(h.r||'');
+const hists={calc:oldH.filter(h=>!isFx(h)),fx:arr(load('fx-hist',[])).concat(oldH.filter(isFx))};
+const tapes={calc:[],fx:[]};
+let hist=hists[mode],tape=tapes[mode];
+if(!R[from])from='SGD';if(!R[to])to='CNY';if(typeof ov!=='object'||!ov)ov={};
+
+function tok(s){const t=[];let i=0;while(i<s.length){const c=s[i];if(/[\d.]/.test(c)){let j=i;while(j<s.length&&/[\d.]/.test(s[j]))j++;const n=s.slice(i,j);if(n==='.'||(n.match(/\./g)||[]).length>1)throw 0;t.push({n:parseFloat(n)});i=j}else{t.push({o:c});i++}}return t}
+function calc(s){
+  const t=tok(s);let p=0;
+  const peek=()=>t[p]&&t[p].o,eat=()=>t[p++];
+  function E(){let v=T();while(peek()==='+'||peek()==='−'){const o=eat().o,r=T();v=o==='+'?v+r:v-r}return v}
+  function T(){let v=F();while(peek()==='×'||peek()==='÷'){const o=eat().o,r=F();if(o==='÷'){if(r===0)throw 'div';v=v/r}else v=v*r}return v}
+  function F(){if(peek()==='−'){eat();return -F()}if(peek()==='+'){eat();return F()}let v=P();while(peek()==='%'){eat();v=v/100}return v}
+  function P(){const k=eat();if(!k)throw 0;if(k.n!==undefined)return k.n;if(k.o==='('){const v=E();if(peek()!==')')throw 0;eat();return v}throw 0}
+  const v=E();if(p!==t.length)throw 0;if(!isFinite(v))throw 'div';return v
+}
+function fmt(x,d=10){
+  x=parseFloat(x.toPrecision(12));if(Object.is(x,-0))x=0;
+  const a=Math.abs(x);
+  if(a!==0&&(a>=1e15||a<1e-9))return x.toExponential(8).replace(/\.?0+e/,'e');
+  return x.toLocaleString('en-US',{maximumFractionDigits:d});
+}
+const raw=x=>String(parseFloat(x.toPrecision(12))).replace('-','−');
+const opens=s=>(s.match(/\(/g)||[]).length-(s.match(/\)/g)||[]).length;
+const last=()=>ex.slice(-1);
+function closed(s){while(s&&(OPS.includes(s.slice(-1))||s.slice(-1)==='('))s=s.slice(0,-1);return s+')'.repeat(Math.max(0,opens(s)))}
+const pretty=s=>s.replace(/([+×÷])/g,' $1 ').replace(/(\d|\)|%)−/g,'$1 − ');
+const val=()=>{try{const s=closed(ex);return s?calc(s):0}catch(e){return null}};
+const key=()=>from+'>'+to;
+const rate=()=>ov[key()]||R[to]/R[from];
+const fxd=c=>c==='JPY'||c==='KRW'?0:2;
+
+function press(k){
+  if(k==='AC'){ex='';done=false;return draw()}
+  if(k==='BS'){done=false;ex=ex.slice(0,-1);return draw()}
+  if(k==='='){
+    if(!ex)return;
+    const s=closed(ex);
+    try{const v=calc(s);
+      if(mode==='fx'){const o=v*rate();hist.unshift({e:`${pretty(s)} ${from}`,r:`${fmt(o,fxd(to))} ${to}`,v:raw(v),f:from,t:to})}
+      else hist.unshift({e:pretty(s),r:fmt(v),v:raw(v)});
+      tape.push(hist[0]);ex=raw(v);done=true;saveH();draw(pretty(s)+' =')}
+    catch(e){draw(null,e==='div'?'不能除以 0':'算式不完整')}
+    return
+  }
+  if(/\d/.test(k)){if(done){ex='';done=false}if(last()===')'||last()==='%')ex+='×';
+    if(/(^|[^\d.])0$/.test(ex))ex=ex.slice(0,-1);ex+=k;return draw()}
+  if(k==='.'){if(done){ex='';done=false}const m=ex.match(/[\d.]*$/)[0];if(m.includes('.'))return;
+    if(last()===')'||last()==='%')ex+='×';ex+=m?'.':'0.';return draw()}
+  done=false;
+  if(OPS.includes(k)){
+    if(!ex){if(k==='−')ex='−';return draw()}
+    if(last()==='('){if(k==='−')ex+='−';return draw()}
+    if(OPS.includes(last())){if(ex.length===1||ex.slice(-2,-1)==='(')return;ex=ex.slice(0,-1)}
+    ex+=k;return draw()
+  }
+  if(k==='('){if(/[\d.)%]/.test(last()))ex+='×';ex+='(';return draw()}
+  if(k===')'){if(opens(ex)>0&&/[\d.)%]/.test(last()))ex+=')';return draw()}
+  if(k==='%'){if(/[\d)]/.test(last()))ex+='%';return draw()}
+  if(k==='PM'){
+    const num=ex.match(/(\d*\.?\d*)$/)[1];const i=ex.length-num.length;const before=ex.slice(0,i);
+    if(before.endsWith('−')&&(i===1||/[+−×÷(]/.test(before.slice(-2,-1))))ex=before.slice(0,-1)+num;
+    else ex=before+'−'+num;
+    return draw()
+  }
+}
+function draw(top,err){
+  renderT();
+  const r=$('res');r.className='res';
+  const isExpr=/[+−×÷%(]/.test(ex.replace(/^−/,''));
+  const v=val();
+  $('expr').textContent=top||(isExpr?pretty(ex):'');
+  if(err){r.textContent=err;r.classList.add('err')}
+  else{r.textContent=v===null?(r.textContent||'0'):fmt(v);if(!top&&isExpr)r.classList.add('prev')}
+  const rt=rate();
+  $('fexpr').textContent=top||(isExpr?pretty(ex):'');
+  $('fv').textContent=v===null?'—':fmt(v,4);
+  $('tv').textContent=v===null?'—':fmt(v*rt,fxd(to));
+  $('rtxt').textContent=`1 ${from} = ${fmt(rt,rt<1?6:4)} ${to}`+(ov[key()]?' · 自定义':' · 12/11 参考');
+  fitAll();$('tape').scrollTop=1e9;
+}
+function renderT(){const t=$('tape');const l=tape[tape.length-1];const list=done&&l&&ex===l.v?tape.slice(0,-1):tape;t.innerHTML=list.map((h,i)=>`<button type="button" data-t="${i}"><span class="e">${esc(h.e)} = </span><span class="r">${esc(h.r)}</span></button>`).join('');t.scrollTop=t.scrollHeight}
+function fit(el,max,min){if(!el||!el.clientWidth)return;let z=max;el.style.fontSize=z+'px';while(el.scrollWidth>el.clientWidth+1&&z>min){z-=2;el.style.fontSize=z+'px'}}
+function fitAll(){const w=$('app').clientWidth,r=$('res');if(r.classList.contains('err'))r.style.fontSize='';else fit(r,Math.min(60,Math.round(w*.15)),20);fit($('tv'),Math.min(44,Math.round(w*.11)),18);fit($('fv'),24,14);fit($('expr'),18,11);fit($('fexpr'),18,11);document.querySelectorAll('.tape button').forEach(x=>fit(x,19,11))}
+function saveH(){hist=hist.slice(0,50);hists[mode]=hist;store(mode+'-hist',hist);renderH()}
+function renderH(){
+  $('list').innerHTML=hist.length?hist.map((h,i)=>`<li><button type="button" data-i="${i}"><span class="e">${esc(h.e)} = </span><span class="r">${esc(h.r)}</span></button></li>`).join(''):'<li class="empty">暂无记录</li>';
+  $('clr').style.visibility=hist.length?'visible':'hidden';
+}
+function setMode(m){
+  if(m!==mode){saved[mode]=ex;ex=saved[m]||'';done=false}
+  mode=m;hist=hists[m];tape=tapes[m];renderH();store('calc-mode',m);$('app').classList.toggle('isfx',m==='fx');
+  document.querySelectorAll('.t').forEach(t=>t.setAttribute('aria-selected',t.dataset.m===m));
+  $('edit').classList.remove('on');draw();
+}
+function showH(on){$('app').classList.toggle('showh',on);$('hbtn').textContent=on?'返回':'历史';if(on)document.querySelectorAll('li button').forEach(x=>fit(x,19,11))}
+const opts=Object.keys(N).map(c=>`<option value="${c}">${c}  ${N[c]}</option>`).join('');
+$('from').innerHTML=opts;$('to').innerHTML=opts;$('from').value=from;$('to').value=to;
+function useRec(h){ex=h.v;if(h.f&&R[h.f]&&R[h.t]){from=h.f;to=h.t;$('from').value=from;$('to').value=to;store('fx-from',from);store('fx-to',to)}}
+const closeEdit=()=>$('edit').classList.remove('on');
+$('from').addEventListener('change',e=>{from=e.target.value;store('fx-from',from);closeEdit();draw()});
+$('to').addEventListener('change',e=>{to=e.target.value;store('fx-to',to);closeEdit();draw()});
+$('swap').addEventListener('click',()=>{[from,to]=[to,from];$('from').value=from;$('to').value=to;store('fx-from',from);store('fx-to',to);draw()});
+$('rtxt').addEventListener('click',()=>{const ed=$('edit');ed.classList.toggle('on');if(ed.classList.contains('on')){$('rin').value=String(parseFloat(rate().toPrecision(8)));$('rin').focus()}});
+$('rok').addEventListener('click',()=>{const n=parseFloat($('rin').value);if(n>0&&isFinite(n)){ov[key()]=n;store('fx-ov',ov)}closeEdit();draw()});
+$('rrs').addEventListener('click',()=>{delete ov[key()];store('fx-ov',ov);closeEdit();draw()});
+$('rin').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')$('rok').click()});
+document.querySelectorAll('.t').forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.m)));
+$('hbtn').addEventListener('click',()=>showH(!$('app').classList.contains('showh')));
+$('pad').addEventListener('pointerdown',ev=>{const b=ev.target.closest('[data-k]');if(!b)return;b.classList.add('hit');try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}try{$('hap').click()}catch(e){};clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('hit'),160)});
+$('pad').addEventListener('click',ev=>{const b=ev.target.closest('[data-k]');if(b)press(b.dataset.k)});
+$('list').addEventListener('click',ev=>{const b=ev.target.closest('[data-i]');if(!b)return;const h=hist[+b.dataset.i];if(!h)return;useRec(h);done=true;showH(false);draw(h.e+' =')});
+$('tape').addEventListener('click',ev=>{const b=ev.target.closest('[data-t]');if(!b)return;const h=tape[+b.dataset.t];if(!h)return;useRec(h);done=true;draw(h.e+' =')});
+$('clr').addEventListener('click',()=>{hist=[];saveH()});
+$('copy').addEventListener('click',async()=>{const t=(mode==='fx'?$('tv'):$('res')).textContent.replace(/,/g,'');const b=$('copy');try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){b.textContent='Failed'}setTimeout(()=>b.textContent='Copy',1400)});
+document.addEventListener('keydown',ev=>{
+  if(ev.metaKey||ev.ctrlKey||ev.altKey||/^(INPUT|SELECT)$/.test(ev.target.tagName))return;
+  const map={'*':'×','/':'÷','-':'−','x':'×','Enter':'=','=':'=','Backspace':'BS','Escape':'AC','Delete':'AC'};
+  const k=map[ev.key]||ev.key;
+  if(/^[\d.+%()]$/.test(k)||['×','÷','−','=','BS','AC'].includes(k)){ev.preventDefault();showH(false);press(k)}
+});
+setMode(mode);
+const ro=new ResizeObserver(()=>fitAll());ro.observe($('app'));
+}
+</script>
+</body>
+</html>
