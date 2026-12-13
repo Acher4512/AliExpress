@@ -133,11 +133,15 @@ li:last-child button{border-bottom:0}
   </div>
   <section class="hist" aria-label="历史记录">
     <ul id="list"></ul>
-    <div class="hf"><span class="sm" id="hnote">以往记录 · 点一条可接着算</span><button class="pill" id="clr" type="button">清空</button></div>
+    <div class="hf"><span class="sm" id="hnote">以往记录 · 点一条可接着算 · v4</span><button class="pill" id="clr" type="button">清空</button></div>
   </section>
 </main>
 <label id="hap" aria-hidden="true" style="position:fixed;left:-200px;top:0;opacity:0"><input type="checkbox" switch tabindex="-1"></label>
 <script>
+{
+  const sa=window.navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+  if(sa){const fit=()=>{const h=Math.max(screen.height,innerHeight)+'px';const a=document.getElementById('app');document.documentElement.style.height=h;document.body.style.height=h;a.style.bottom='auto';a.style.height=h};fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300))}
+}
 {
 const OPS='+−×÷';
 // 1 USD = x · reference mid-market rates, 11 Dec 2026
