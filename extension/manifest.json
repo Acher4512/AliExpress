@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "商品标题助手 (看图生成标题)",
+  "version": "1.0.0",
+  "description": "自动识别商品图片，结合页面信息与关键词，调用豆包 / DeepSeek 生成速卖通等平台的商品标题。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "打开商品标题助手",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "options_page": "options.html",
+  "permissions": ["sidePanel", "storage", "scripting", "contextMenus", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "minimum_chrome_version": "116"
+}

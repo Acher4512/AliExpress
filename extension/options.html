@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>商品标题助手 - 设置</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="opt">
+  <h1>商品标题助手 · 设置</h1>
+  <div id="presetTip" class="tip warn hidden"></div>
+
+  <section class="card">
+    <h3>工作模式</h3>
+    <label class="radio"><input type="radio" name="mode" value="onestep">
+      <span><b>一步：豆包看图直接写标题</b>（推荐，只需要豆包 Key，最快）</span></label>
+    <label class="radio"><input type="radio" name="mode" value="twostep">
+      <span><b>两步：豆包看图识别 → DeepSeek 写标题</b>（DeepSeek 不能看图，由豆包先识别，再交给 DeepSeek 组合标题）</span></label>
+    <label class="radio"><input type="radio" name="mode" value="textonly">
+      <span><b>仅文字：不看图</b>（只根据网页文字和关键词写标题，可只用 DeepSeek）</span></label>
+    <div class="grid2" style="margin-top:8px">
+      <label>看图用的服务
+        <select id="visionProvider">
+          <option value="doubao">豆包</option>
+          <option value="custom">自定义</option>
+        </select>
+      </label>
+      <label>写标题用的服务（两步 / 仅文字模式）
+        <select id="textProvider">
+          <option value="deepseek">DeepSeek</option>
+          <option value="doubao">豆包</option>
+          <option value="custom">自定义</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <section class="card" data-provider="doubao">
+    <h3>豆包（火山方舟）</h3>
+    <div class="muted small" style="margin-bottom:8px">
+      在 火山方舟控制台 → API Key 管理 创建 Key；模型填写<b>支持图片理解</b>的模型 ID（如 doubao-seed-1-6-250615、doubao-1-5-vision-pro-32k-250115），或你创建的推理接入点 ID（ep-xxxx）。
+    </div>
+  </section>
+
+  <section class="card" data-provider="deepseek">
+    <h3>DeepSeek</h3>
+    <div class="muted small" style="margin-bottom:8px">
+      在 platform.deepseek.com 创建 API Key；模型一般填 deepseek-chat。注意：DeepSeek 只能处理文字，不能看图。
+    </div>
+  </section>
+
+  <section class="card" data-provider="custom">
+    <h3>自定义（任意 OpenAI 兼容接口，可选）</h3>
+    <div class="muted small" style="margin-bottom:8px">
+      例如通义千问 VL、Kimi、OpenAI 等。接口地址填到 /v1 这一级（程序会自动加 /chat/completions）。
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>高级</h3>
+    <div class="grid2">
+      <label>创意度 temperature（0-1.5）<input id="temperature" type="number" step="0.1" min="0" max="1.5"></label>
+      <label>每次最多发送图片数<input id="maxImages" type="number" min="1" max="10"></label>
+      <label>图片压缩最长边（像素）<input id="imageMaxSide" type="number" min="256" max="2048" step="64"></label>
+      <label>请求超时（秒）<input id="timeoutSec" type="number" min="10" max="600"></label>
+    </div>
+    <label>团队统一标题规则（会附加到提示词，例如：标题必须包含 2024 New；不要出现颜色词）
+      <textarea id="extraRules" rows="3"></textarea>
+    </label>
+  </section>
+
+  <div class="row gap" style="margin-bottom:24px">
+    <button id="btnSave" class="primary">保存设置</button>
+    <button id="btnExport">导出设置</button>
+    <button id="btnImport">导入设置</button>
+    <button id="btnReset" class="ghost">恢复默认</button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+    <span id="saveMsg" class="test-result"></span>
+  </div>
+</div>
+
+<template id="providerTpl">
+  <label>接口地址 Base URL<input data-k="baseUrl" type="text"></label>
+  <label>API Key
+    <span class="pwd"><input data-k="apiKey" type="password" autocomplete="off"><button type="button" data-act="show">显示</button></span>
+  </label>
+  <label>模型名称 / 接入点 ID<input data-k="model" type="text"></label>
+  <label class="check"><input data-k="disableThinking" type="checkbox"> 关闭深度思考（更快更省钱；仅对支持的模型生效）</label>
+  <div class="row gap" style="align-items:center">
+    <button type="button" data-act="test">测试连接</button>
+    <button type="button" data-act="testVision">测试看图</button>
+    <span class="test-result"></span>
+  </div>
+</template>
+
+<script type="module" src="options.js"></script>
+</body>
+</html>

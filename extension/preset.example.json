@@ -1,0 +1,17 @@
+{
+  "_说明": "团队统一预设示例。复制本文件并改名为 preset.json 后，所有同步到这份插件的电脑都会默认使用这里的配置（各电脑仍可在设置页单独修改）。不需要的字段可以删掉。仓库是私有的才建议在这里填写 API Key。",
+  "mode": "onestep",
+  "visionProvider": "doubao",
+  "textProvider": "deepseek",
+  "providers": {
+    "doubao": {
+      "apiKey": "",
+      "model": "doubao-seed-1-6-250615"
+    },
+    "deepseek": {
+      "apiKey": "",
+      "model": "deepseek-chat"
+    }
+  },
+  "extraRules": ""
+}

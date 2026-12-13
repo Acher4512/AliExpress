@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>商品标题助手</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">商品标题助手 <span id="version" class="muted"></span></div>
+    <div class="top-right">
+      <span id="modeBadge" class="badge"></span>
+      <a href="#" id="openOptions">设置</a>
+    </div>
+  </header>
+
+  <div id="setupTip" class="tip warn hidden">
+    还没有填写 API Key，请先点右上角「设置」接入豆包 / DeepSeek。
+  </div>
+
+  <section class="card">
+    <div class="card-head">
+      <h3>1. 商品图片</h3>
+      <span id="imgCount" class="muted"></span>
+    </div>
+    <div class="row gap">
+      <button id="btnGrab" class="primary-outline">抓取当前页</button>
+      <button id="btnUpload">上传图片</button>
+      <button id="btnSelectAll">全选/全不选</button>
+      <button id="btnClear" class="ghost">清空</button>
+      <input type="file" id="fileInput" accept="image/*" multiple hidden>
+    </div>
+    <div class="muted small">点击图片切换选中；可 Ctrl+V 粘贴截图，或在网页图片上右键「添加到商品标题助手」。</div>
+    <div id="pageInfo" class="page-info hidden"></div>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section class="card">
+    <h3>2. 标题要求</h3>
+    <label>核心关键词 <span class="muted">（可选，放在标题最前）</span>
+      <input id="coreKeyword" type="text" placeholder="如：Women Crossbody Bag">
+    </label>
+    <div class="row gap2">
+      <label class="flex1">必须包含
+        <input id="mustInclude" type="text" placeholder="逗号分隔">
+      </label>
+      <label class="flex1">禁止出现
+        <input id="mustExclude" type="text" placeholder="逗号分隔">
+      </label>
+    </div>
+    <div class="row gap2">
+      <label class="flex1">语言
+        <select id="language">
+          <option>English</option>
+          <option value="Spanish">Spanish 西班牙语</option>
+          <option value="French">French 法语</option>
+          <option value="Russian">Russian 俄语</option>
+          <option value="Portuguese">Portuguese 葡萄牙语</option>
+          <option value="German">German 德语</option>
+          <option value="Korean">Korean 韩语</option>
+          <option value="Japanese">Japanese 日语</option>
+          <option value="Arabic">Arabic 阿拉伯语</option>
+          <option value="简体中文">简体中文</option>
+        </select>
+      </label>
+      <label class="w80">最大字符
+        <input id="maxLength" type="number" min="20" max="500" value="128">
+      </label>
+      <label class="w64">数量
+        <input id="count" type="number" min="1" max="10" value="3">
+      </label>
+    </div>
+    <label>补充说明 <span class="muted">（可选）</span>
+      <textarea id="note" rows="2" placeholder="如：主打户外露营；突出防水；面向男士"></textarea>
+    </label>
+    <label class="check"><input id="usePageText" type="checkbox" checked> 参考当前网页文字（标题、属性等）</label>
+  </section>
+
+  <div class="row gap actions">
+    <button id="btnGenerate" class="primary big">生成标题</button>
+    <button id="btnStop" class="ghost hidden">停止</button>
+  </div>
+  <div id="status" class="status"></div>
+
+  <section id="resultCard" class="card hidden">
+    <div class="card-head">
+      <h3>3. 生成结果</h3>
+      <button id="btnCopyAll" class="small-btn">全部复制</button>
+    </div>
+    <div id="results"></div>
+    <details id="attrBox" class="hidden">
+      <summary>图片识别结果</summary>
+      <pre id="attrs"></pre>
+    </details>
+  </section>
+
+  <section class="card">
+    <details id="historyBox">
+      <summary>历史记录</summary>
+      <div class="row gap"><button id="btnClearHistory" class="ghost small-btn">清空历史</button></div>
+      <div id="history"></div>
+    </details>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
