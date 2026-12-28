@@ -37,13 +37,18 @@ button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 #tray i.lock{background:#5b4a43;color:#cdbfae;font:900 24px/1 sans-serif;cursor:pointer}
 #tray.warn{background:#ffb79f}#tray.no{animation:no .3s}@keyframes no{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 /* 道具 */
-#tools{position:absolute;left:0;right:0;bottom:calc(10px + var(--sb));display:flex;justify-content:center;gap:12px}
+#fab{position:absolute;right:12px;bottom:calc(12px + var(--sb));width:54px;height:54px;border-radius:50%;background:var(--paper);border:2.5px solid var(--line);box-shadow:0 4px 0 #6b463699;display:grid;place-items:center;padding:0;opacity:.82;transition:opacity .16s,transform .16s}
+#fab svg{width:28px;height:28px;fill:none;stroke:var(--line);stroke-width:2.8;stroke-linecap:round}
+#fab b{font-size:16px;font-weight:900;color:var(--line)}#fab svg,#fab[aria-expanded=true] b{display:none}#fab[aria-expanded=true] svg{display:block}#fab[aria-expanded=true]{opacity:1}
+#fab.away{opacity:0;pointer-events:none;transform:scale(.7)}
+#tools{position:absolute;right:12px;bottom:calc(78px + var(--sb));display:flex;flex-direction:column;align-items:flex-end;gap:14px;animation:pop .16s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}}
 #tools button{position:relative;height:50px;padding:0 16px 0 10px;border-radius:25px;background:var(--paper);border:2.5px solid var(--line);box-shadow:0 4px 0 #6b463699;display:flex;align-items:center;gap:5px;font-size:16px;white-space:nowrap}
 #tools button:active{transform:translateY(3px);box-shadow:0 1px 0 #6b463699}
 #tools svg{width:26px;height:26px;fill:none;stroke:var(--line);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 #tools em{position:absolute;right:-5px;top:-9px;min-width:23px;height:23px;border-radius:12px;background:var(--hot);color:#fff;font:900 14px/23px sans-serif}
 #tools button:disabled{background:#e8dfcf;color:#8a7768;box-shadow:none}#tools button:disabled em{background:#a39585}
-#tip{position:absolute;left:12px;right:12px;bottom:calc(76px + var(--sb));margin:auto;width:fit-content;max-width:340px;background:#3d2a26ee;color:#fff;border-radius:14px;padding:9px 16px;text-align:center;font-size:15px}
+#tip{position:absolute;left:12px;right:76px;bottom:calc(16px + var(--sb));margin:auto;width:fit-content;max-width:340px;background:#3d2a26ee;color:#fff;border-radius:14px;padding:9px 16px;text-align:center;font-size:15px}
 #drag{position:absolute;left:50%;top:60%;width:230px;margin-left:-115px;text-align:center;color:#fff;font-weight:900;font-size:18px;background:#3d2a26d9;border-radius:20px;padding:14px 10px 12px}
 #drag svg{display:block;margin:0 auto 6px;width:54px;height:54px;fill:#fff;stroke:var(--line);stroke-width:2;animation:sw 1.5s ease-in-out infinite alternate}@keyframes sw{from{transform:translateX(-42px)}to{transform:translateX(42px)}}
 #say{position:absolute;left:0;top:0;max-width:230px;background:var(--paper);border:2.5px solid var(--line);border-radius:16px;padding:8px 14px;font-weight:800;font-size:15px;box-shadow:0 4px 0 #0002;text-align:center}
@@ -85,7 +90,8 @@ button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
  <div id="tray"></div>
  <div id="say" hidden></div><div id="tip" role="status" hidden></div>
  <div id="drag" hidden><svg viewBox="0 0 40 40"><path d="M15 22V8a3 3 0 0 1 6 0v9l9 2q4 1 3 6l-2 8q-1 4-5 4h-7q-3 0-5-3l-7-9q0-4 4-3z"/></svg>拖动画面，到处找找</div>
- <div id="tools"><button id="tHint"><svg viewBox="0 0 26 26"><circle cx="11" cy="11" r="7"/><path d="M16 16l7 7"/></svg>提示<em></em></button><button id="tUndo"><svg viewBox="0 0 26 26"><path d="M9 4L4 9l5 5M4 9h11a6 6 0 0 1 0 12H9"/></svg>撤回<em></em></button><button id="tMore"><svg viewBox="0 0 26 26"><rect x="3" y="3" width="20" height="20" rx="4"/><path d="M13 8v10M8 13h10"/></svg>加两格<em></em></button></div>
+ <button id="fab" aria-label="打开道具" aria-expanded="false" aria-controls="tools"><b>道具</b><svg viewBox="0 0 26 26"><path d="M6 6l14 14M20 6L6 20"/></svg></button>
+ <div id="tools" hidden><button id="tHint"><svg viewBox="0 0 26 26"><circle cx="11" cy="11" r="7"/><path d="M16 16l7 7"/></svg>提示<em></em></button><button id="tUndo"><svg viewBox="0 0 26 26"><path d="M9 4L4 9l5 5M4 9h11a6 6 0 0 1 0 12H9"/></svg>撤回<em></em></button><button id="tMore"><svg viewBox="0 0 26 26"><rect x="3" y="3" width="20" height="20" rx="4"/><path d="M13 8v10M8 13h10"/></svg>加两格<em></em></button></div>
 </section>
 <main id="home" hidden><div><h1>归归位</h1><p>拖一拖，找一找，送它们回箱子</p></div>
  <div id="card"><button id="pet" hidden aria-label="小橘猫"><canvas></canvas></button><button id="go"></button><div id="lv"></div><button id="again" hidden>再看一次庆祝</button></div></main>
@@ -174,15 +180,15 @@ function reach(){const c=[cam.x+W/cam.s/2,cam.y+H/cam.s/2],d=i=>Math.hypot(M.it[
 function topAt(X,Y){for(let i=M.it.length-1;i>=0;i--)if(!gone.has(i)&&solid(M.it[i].n,M.it[i].x,M.it[i].y,X,Y))return i;return -1}
 
 /* ---------- 镜头和绘制 ---------- */
-const cv=$('cv'),cx=cv.getContext('2d',{alpha:false});let W=0,H=0,D=1,cam={x:0,y:0,s:1},vel=null,pan=null,smin=.6,barH=52,raf=0,glow=null,anim={},hudB=240;
+const cv=$('cv'),cx=cv.getContext('2d',{alpha:false});let W=0,H=0,D=1,cam={x:0,y:0,s:1},vel=null,pan=null,smin=.6,barH=52,raf=0,glow=null,anim={},hudB=240,botH=80;
 const SMAX=1.6;
 function size(){W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,3);cv.width=W*D;cv.height=H*D;measure();smin=Math.max(W/WW,(H-barH)/WH);cam.s=clamp(cam.s,smin,Math.max(SMAX,smin));snap();kick()}
-function measure(){if(!$('hud').hidden){barH=$('top').offsetHeight;hudB=$('tray').getBoundingClientRect().bottom}else barH=0}
+function measure(){if(!$('hud').hidden){barH=$('top').offsetHeight;hudB=$('tray').getBoundingClientRect().bottom;botH=H-$('hud').getBoundingClientRect().top-$('fab').offsetTop+14}else barH=0}
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
-const lim=()=>{const x=WW-W/cam.s,y0=-(idle?0:hudB-24)/cam.s,y1=WH-H/cam.s;return{x0:Math.min(0,x/2),x1:Math.max(0,x),y0,y1:Math.max(y0,y1)}};
+const lim=()=>{const x=WW-W/cam.s,y0=-(idle?0:hudB-24)/cam.s,y1=WH-(H-(idle?0:botH))/cam.s;return{x0:Math.min(0,x/2),x1:Math.max(0,x),y0,y1:Math.max(y0,y1)}};
 function snap(){const l=lim();cam.x=clamp(cam.x,l.x0,l.x1);cam.y=clamp(cam.y,l.y0,l.y1)}
 /* 让世界上一点出现在箱子和道具按钮之间的正中 */
-function aim(x,y){const o={x:cam.x,y:cam.y},my=(hudB+H-76)/2;cam.x=x-W/2/cam.s;cam.y=y-my/cam.s;snap();const r={x:cam.x,y:cam.y};cam.x=o.x;cam.y=o.y;return r}
+function aim(x,y){const o={x:cam.x,y:cam.y},my=(hudB+H-40)/2;cam.x=x-W/2/cam.s;cam.y=y-my/cam.s;snap();const r={x:cam.x,y:cam.y};cam.x=o.x;cam.y=o.y;return r}
 function kick(){if(!raf)raf=requestAnimationFrame(tick)}
 let last=0;
 function tick(t){raf=0;const dt=Math.min(40,t-last||16);last=t;let on=0;
@@ -196,7 +202,11 @@ function spr(n,x,y,k=1,rot=0,ky=k){const s=SP[n];if(k!==1||rot||ky!==1){cx.save(
 function sprDark(n,x,y){const s=SP[n];cx.drawImage(dark[s[0]],s[1]*DK,s[2]*DK,s[3]*DK,s[4]*DK,x-s[5]/3,y-s[6]/3,s[3]/3,s[4]/3)}
 let nudge=null;   // 点到压住的东西：它抖一下，压着它的东西跳一下
 function draw(t){let on=0;if(nudge&&t-nudge.t>420)nudge=null;const z=cam.s*D;cx.setTransform(1,0,0,1,0,0);cx.fillStyle='#d9b891';cx.fillRect(0,0,cv.width,cv.height);cx.setTransform(z,0,0,z,-cam.x*z,-cam.y*z);
- cx.drawImage(bg[S.scene],0,0,WW,WH);if(cam.y<0)cx.drawImage(bg[S.scene],0,0,bg[S.scene].width,2,0,cam.y-60,WW,61-cam.y); // 顶部留白用墙纸接上
+ /* 房间边缘之外用左右、上下翻转的画面接上，拖过头也不会露白 */
+ const B0=bg[S.scene],x9=cam.x+W/cam.s,y9=cam.y+H/cam.s;
+ for(let a=-1;a<2;a++){if(a<0&&cam.x>=0||a>0&&x9<=WW)continue;cx.save();if(a){cx.translate(a>0?2*WW:0,0);cx.scale(-1,1)}
+  if(y9>WH){cx.save();cx.translate(0,2*WH-1);cx.scale(1,-1);cx.drawImage(B0,0,0,WW,WH);cx.restore()}
+  cx.drawImage(B0,0,0,WW,WH);if(cam.y<0)cx.drawImage(B0,0,0,B0.width,2,0,cam.y-60,WW,61-cam.y);cx.restore()}
  const L=cam.x-70,R=cam.x+W/cam.s+70,T=cam.y-30,B=cam.y+H/cam.s+110;
  for(const p of SCENES[S.scene].props){if(idle&&p.id==='cat'&&S.egg.length>=3)continue;const a=anim[p.id],q=a?(t-a)/1000:9;let k=1,ky=1,r=0;if(q<3.4&&!calm){on=1;if(p.id==='frame')r=.13*Math.sin(q*9)*Math.exp(-q*1.3);if(p.id==='lamp'){k=1+.09*Math.sin(q*10)*Math.exp(-q*3);ky=2-k}if(p.id==='cat')ky=1+.07*Math.abs(Math.sin(q*6))*Math.exp(-q*.9)}
   spr(q<3.4&&p.on?p.on:p.n,p.x,p.y,k,r,ky)}
@@ -206,7 +216,7 @@ function draw(t){let on=0;if(nudge&&t-nudge.t>420)nudge=null;const z=cam.s*D;cx.
  if(glow&&M&&!gone.has(glow.i)){const o=M.it[glow.i],w=calm?.6:.5+.5*Math.sin((t-glow.t)/130),c=o.y-24,g=cx.createRadialGradient(o.x,c,18,o.x,c,78);g.addColorStop(0,'rgba(255,240,120,'+(.8+.2*w)+')');g.addColorStop(.6,'rgba(255,214,60,'+(.45+.25*w)+')');g.addColorStop(1,'rgba(255,214,60,0)');cx.fillStyle=g;cx.beginPath();cx.arc(o.x,c,78,0,7);cx.fill();spr(o.n,o.x,o.y,calm?1.08:1.04+.09*w)}
  if(glow){const q=t-glow.t,o=M&&M.it[glow.i];if(!o||gone.has(glow.i)||q>4200)glow=null;else{const b=calm?0:Math.abs(Math.sin(q/220))*10,y=o.y-SP[o.n][6]/3-8-b;cx.fillStyle='#f2683c';cx.strokeStyle='#fff';cx.lineWidth=4;cx.lineJoin='round';cx.beginPath();cx.moveTo(o.x-14,y-20);cx.lineTo(o.x+14,y-20);cx.lineTo(o.x,y);cx.closePath();cx.stroke();cx.fill()}on=1}
  const a=anim.lamp;if(a&&t-a<3400){const q=(t-a)/3400,f=Math.min(1,q*7,(1-q)*4),p=SCENES[S.scene].props.find(p=>p.id==='lamp');if(p){const g=cx.createRadialGradient(p.x,p.y-45,20,p.x,p.y-45,420);g.addColorStop(0,'rgba(255,226,140,'+.55*f+')');g.addColorStop(.35,'rgba(255,196,120,'+.16*f+')');g.addColorStop(1,'rgba(38,28,84,'+.5*f+')');cx.fillStyle=g;cx.fillRect(cam.x-50,cam.y-50,W/cam.s+100,H/cam.s+100)}on=1}
- if(say){const e=$('say'),q=t-say.t;if(q>3600){say=null;e.hidden=true}else{const w=e.offsetWidth,h=e.offsetHeight,X=clamp((say.x-cam.x)*cam.s-w/2,8,W-w-8),u=(say.y-cam.y)*cam.s-h-12,lo=u<hudB+8,Y=clamp(lo?(say.b-cam.y)*cam.s+8:u,hudB+8,H-150);e.classList.toggle('lo',lo);e.style.transform=`translate(${X}px,${Y}px)`;on=1}}
+ if(say){const e=$('say'),q=t-say.t;if(q>3600){say=null;e.hidden=true}else{const w=e.offsetWidth,h=e.offsetHeight,X=clamp((say.x-cam.x)*cam.s-w/2,8,W-w-8),u=(say.y-cam.y)*cam.s-h-12,lo=u<hudB+8,Y=clamp(lo?(say.b-cam.y)*cam.s+8:u,hudB+8,H-h-16);e.classList.toggle('lo',lo);e.style.transform=`translate(${X}px,${Y}px)`;on=1}}
  return on}
 
 /* ---------- 手指：拖动、缩放、点选 ---------- */
@@ -252,7 +262,7 @@ function sound(){$('wave').style.display=S.snd?'':'none';$('mute').style.display
 let tt;function tip(s,ms=4200){clearTimeout(tt);$('tip').hidden=!s;$('tip').textContent=s;if(s)tt=setTimeout(()=>$('tip').hidden=true,ms)}
 
 let idle=0;
-function open(lv,resume){M=load(lv);G=resume||fresh(lv);if(!resume)settle(G,M);gone=new Set(G.out);expAll();nudge=null;past=[];busy=0;idle=0;glow=say=pan=vel=null;$('say').hidden=true;S.cur=G;save();
+function open(lv,resume){M=load(lv);G=resume||fresh(lv);if(!resume)settle(G,M);gone=new Set(G.out);expAll();menu(0);nudge=null;past=[];busy=0;idle=0;glow=say=pan=vel=null;$('say').hidden=true;S.cur=G;save();
  $('home').hidden=true;$('hud').hidden=false;$('dlg').hidden=true;$('name').textContent=SCENES[S.scene].name+' '+(lv+1);ui();cam.s=1;size();
  const l=M.it.filter((_,i)=>!gone.has(i)),c=l.length?l:M.it,r=aim(c.reduce((a,o)=>a+o.x,0)/c.length,c.reduce((a,o)=>a+o.y,0)/c.length);cam.x=r.x;cam.y=r.y;kick();
  if(resume)setTimeout(()=>{if(G===resume)check()},400); // 上次刚好点完最后一件就退出，也能补上通关
@@ -299,7 +309,13 @@ function party(){G=null;const P=$('party'),c=P.querySelector('canvas'),x=c.getCo
 $('lv').onclick=x=>{const b=x.target.closest('button');if(b&&!b.disabled){const n=+b.dataset.l;open(n,S.cur&&S.cur.lv===n?S.cur:null)}};
 $('back').onclick=home;$('snd').onclick=()=>{S.snd=S.snd?0:1;save();sound();beep(600)};
 $('re').onclick=()=>dlg('gif0_0','重玩这一关？','这一关目前的进度会清空',[['重玩',()=>open(G.lv)],['接着玩',check]]);
-$('tHint').onclick=hint;$('tUndo').onclick=undo;$('tMore').onclick=more;
+/* 道具收在右下角的圆钮里：点开，用完或点别处就收回；拖动时圆钮让开 */
+let fabT;function menu(o){$('tools').hidden=!o;$('fab').setAttribute('aria-expanded',!!o);$('fab').setAttribute('aria-label',o?'收起道具':'打开道具');if(o)$('tip').hidden=true}
+$('fab').onclick=()=>menu($('tools').hidden);
+[['tHint',hint],['tUndo',undo],['tMore',more]].forEach(([i,f])=>$(i).onclick=()=>{menu(0);f()});
+cv.addEventListener('pointerdown',()=>menu(0));
+cv.addEventListener('pointermove',()=>{if(moved&&ptr.size){clearTimeout(fabT);$('fab').classList.add('away')}});
+for(const e of['pointerup','pointercancel'])cv.addEventListener(e,()=>{if(!ptr.size){clearTimeout(fabT);fabT=setTimeout(()=>$('fab').classList.remove('away'),350)}});
 addEventListener('resize',size);
 if(S.cur&&(!LV[S.cur.lv]||!S.cur.box))S.cur=null;if(!SCENES[S.scene])S.scene=0;
 boot();
