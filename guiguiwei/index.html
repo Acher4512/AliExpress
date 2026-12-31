@@ -147,7 +147,8 @@ const EGG={
  pack:['琪琪，今年也要顺顺利利','琪琪，天天都有好心情','琪琪，平平安安','琪琪，想要的都会有'],   // 红包里的悄悄话
  lamb:['咩～琪琪，新年快乐','咩～今天也要开心','咩～物物归位，事事如意'],  // 点首页的小羊
  nyTitle:'琪琪，\n新年快乐！',
- nyText:'物物归位，事事如意'
+ nyText:'物物归位，事事如意',
+ hiText:'新的一年，天天都有好心情',   // 第一次点进新年时的开场祝福
 };
 </script>
 <script>
@@ -396,14 +397,14 @@ function home(){G=null;M=load(NY?3:LV.length-1);gone=new Set();nudge=null;glow=s
  if(NY)[...$('lv').children].forEach((b,j)=>b.prepend(icon(['cup0_0','nhu0_0','cou0_0','din0_0','jix2_0','lan0_0'][j],140)));
  $('again').hidden=!all;$('again').onclick=party;$('pet').hidden=!NY&&S.egg.length<3;$('pet').classList.toggle('ny',!!NY);$('pet').querySelector('small')?.remove();if(!$('pet').hidden)petDraw(PET()[0]);
  $('lamb').hidden=!S.lamb;if(S.lamb&&!$('lamb').firstChild)$('lamb').append(icon('jix0_0',280));
- news();look4()}
+ news();if(NY&&!S.hi&&$('dlg').hidden)party(1);look4()}   // 第一次进新年：先送一句祝福
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b||+b.dataset.m===NY)return;setMode(+b.dataset.m);save();beep(600);home()};
 $('lamb').onclick=()=>{let b=$('lamb').querySelector('small')||$('lamb').appendChild(document.createElement('small'));b.textContent=EGG.lamb[(S.lb=(S.lb||0)+1)%EGG.lamb.length];beep(520,620);clearTimeout(lambT);lambT=setTimeout(()=>b.remove(),2600)};let lambT;
 /* ---------- 更新提示 ----------
-   每次更新：VER 加 1，改 NEWS 的内容，再把旁边 version.json 里的数字改成一样 */
-const VER=2,NEWS={title:'新年版来啦！',sub:'琪琪，这次多了这些',icon:'gif0_0',list:[['lan0_0','6 个新年关卡','灯笼、福字、饺子等你收'],['hbao0_0','堆里藏了红包','挖出来就能拆'],['ncat0_0','原来的进度都在','']],go:['去看看',()=>{setMode(1);save();home()}]};
-function showNews(){const c=S.cur;dlg(NEWS.icon,NEWS.title,NEWS.sub,[NEWS.go,['知道了',()=>{}]]);const d=$('dlg').firstElementChild,u=document.createElement('ul');d.classList.add('news');for(const[n,t,x]of NEWS.list){const l=document.createElement('li');l.innerHTML=`<div><b>${t}</b>${x||(c?`随时回去接着第 ${c.lv+1} 关`:'两边各记各的，随时切换')}</div>`;l.prepend(icon(n,140));u.append(l)}d.querySelector('p').after(u);S.ver=VER;save()}
-function news(){if(S.ver>=VER)return;if(S.max||S.cur||S.dragged||S.egg.length)showNews();else{S.ver=VER;save()}}   // 第一次来玩的人不用看更新
+   每次更新：VER 加 1，改 NEWS 的内容，再把旁边 version.json 里的数字改成一样；NEWS.v 变大才会重新弹窗，小修小补不用动它 */
+const VER=3,NEWS={v:2,title:'新年版来啦！',sub:'琪琪，这次多了这些',icon:'gif0_0',list:[['lan0_0','6 个新年关卡','灯笼、福字、饺子等你收'],['hbao0_0','堆里藏了红包','挖出来就能拆'],['ncat0_0','原来的进度都在','']],go:['去看看',()=>{setMode(1);save();home()}]};
+function showNews(){const c=S.cur;dlg(NEWS.icon,NEWS.title,NEWS.sub,[NEWS.go,['知道了',()=>{if(NY&&!S.hi)home()}]]);const d=$('dlg').firstElementChild,u=document.createElement('ul');d.classList.add('news');for(const[n,t,x]of NEWS.list){const l=document.createElement('li');l.innerHTML=`<div><b>${t}</b>${x||(c?`随时回去接着第 ${c.lv+1} 关`:'两边各记各的，随时切换')}</div>`;l.prepend(icon(n,140));u.append(l)}d.querySelector('p').after(u);S.ver=NEWS.v;save()}
+function news(){if(S.ver>=NEWS.v)return;if(S.max||S.cur||S.dragged||S.egg.length)showNews();else{S.ver=NEWS.v;save()}}   // 第一次来玩的人不用看更新
 $('news').onclick=showNews;
 /* 页面开着的时候发了新版：首页出现黄色提示条 */
 let lookT=0;function look4(){if(Date.now()-lookT<60000||!/^https?:/.test(location.protocol))return;lookT=Date.now();fetch('version.json?t='+lookT,{cache:'no-store'}).then(r=>r.ok?r.json():0).then(j=>{const v=j&&+j.v;if(!(v>VER)||new URLSearchParams(location.search).get('v')==v)return;$('upd').hidden=false;if($('upd').children.length<3)$('upd').prepend(icon('gif0_0',130));$('upd').lastElementChild.onclick=()=>location.replace(location.pathname+'?v='+v)}).catch(()=>{})}
@@ -413,7 +414,7 @@ const PET=()=>NY?['ncat0_0','ncat1_0']:['egg2_0','egg3_0'];let petT,petI=0;funct
 $('pet').onclick=()=>{petDraw(PET()[1]);let b=$('pet').querySelector('small')||$('pet').appendChild(document.createElement('small'));b.textContent=EGG.pet[petI++%EGG.pet.length];beep(700,880,620);clearTimeout(petT);petT=setTimeout(()=>{petDraw(PET()[0]);b.remove()},2600)};
 
 /* ---------- 第 12 关庆祝：灯光、鼓掌的玩偶、立体彩纸 ---------- */
-function party(){G=null;const P=$('party'),c=P.querySelector('canvas'),x=c.getContext('2d');P.hidden=false;$('dlg').hidden=true;P.querySelector('h2').innerHTML='';(NY?EGG.nyTitle:EGG.finalTitle).split('\n').forEach((l,i)=>{if(i)P.querySelector('h2').append(document.createElement('br'));P.querySelector('h2').append(l)});P.querySelector('p').textContent=NY?EGG.nyText:EGG.finalText;P.querySelector('button').onclick=home;P.querySelector('button').focus({preventScroll:true});beep(523,659,784,1047,784,1047,1319);
+function party(hi){hi=hi===1;G=null;const P=$('party'),c=P.querySelector('canvas'),x=c.getContext('2d');P.hidden=false;$('dlg').hidden=true;P.querySelector('h2').innerHTML='';(NY?EGG.nyTitle:EGG.finalTitle).split('\n').forEach((l,i)=>{if(i)P.querySelector('h2').append(document.createElement('br'));P.querySelector('h2').append(l)});P.querySelector('p').textContent=hi?EGG.hiText:NY?EGG.nyText:EGG.finalText;P.querySelector('button').textContent=hi?'开始玩':'回到首页';P.querySelector('button').onclick=()=>{if(hi){S.hi=1;save()}home()};P.querySelector('button').focus({preventScroll:true});beep(523,659,784,1047,784,1047,1319);
  const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,2),K=NY?['#e2443a','#ffc93d','#ff8a66','#ffe08a','#c92f2c','#ffb35a']:['#ff6b5e','#ffd23f','#58c7a8','#5fa8f5','#ff8fb1','#b98af0'],Q=Array.from({length:90},()=>({x:Math.random()*w,y:Math.random()*h,v:50+Math.random()*80,a:Math.random()*6,b:Math.random()*6,s:7+Math.random()*7,c:K[Math.random()*6|0],p:Math.random()*6}));c.width=w*d;c.height=h*d;
  const ny=NY,cast=ny?[['lan0_0',-150,-52,0],['lan1_0',150,-55,1],['pao1_0',-84,-78,2],['nhu1_0',84,-78,3],['jix0_0',-92,26,4],['cou0_0',100,28,5],['ncat1_0',0,24,6],['din0_0',-60,82,7],['jix1_0',58,82,8]]:[['gif0_0',-150,-52,0],['gif1_0',150,-55,1],['plt2_0',-88,-78,2],['lamp1_0',88,-78,3],['dol1_1',-104,28,4],['dol2_0',104,28,5],['dol0_1',0,8,6],['snk1_0',-52,66,7],['mus1_0',52,68,8]],k=Math.min(1.25,w/400),y0=h*.66;
  const face=(q,z)=>{const r=(n,l)=>{x.fillStyle=n;x.globalAlpha=l;x.fillRect(-q.s*.5,-q.s*.32,q.s,q.s*.64);x.globalAlpha=1};r(q.c,1);if(z>0)r('#fff',z*.4);else r('#2b1b33',-z*.45)};
